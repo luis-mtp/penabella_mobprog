@@ -20,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<String> _titles = [
     'Shopee',
     'Notification',
-    'User'
+    'Luis Penabella'
   ];
 
   @override
