@@ -128,14 +128,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         CustomButton(
                           buttonName: "Follow",
                           onPressed: () {
-                            // Handle follow button press
+                            // ! Follow Button Action
                           },
                         ), // CustomButton
                         SizedBox(width: ScreenUtil().setWidth(10)),
                         CustomButton(
                           buttonName: "Message",
                           onPressed: () {
-                            // Handle message button press
+                            // ! Message Button Action
                           },
                           buttonType: 'outlined',
                         ), // CustomButton
