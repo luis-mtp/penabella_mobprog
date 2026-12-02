@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:penabella_mobprog/constants.dart';
 import 'package:penabella_mobprog/screens/newsfeed_screen.dart';
 import 'package:penabella_mobprog/screens/notification_screen.dart';
-import 'package:penabella_mobprog/screens/userProfile_screen.dart';
+import 'package:penabella_mobprog/screens/profile_screen.dart';
 import 'package:penabella_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -44,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          UserProfileScreen(),
+          ProfileScreen(),
           ],
         onPageChanged: (page) {
           setState(() {
