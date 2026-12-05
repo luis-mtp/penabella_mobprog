@@ -144,9 +144,26 @@ class _DetailScreenState extends State<DetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text(widget.userName),
+      appBar: AppBar( 
+        backgroundColor: shopeePrimary,
+        shadowColor: textColorWhite,
+        elevation: 2,
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: Icon(
+            Icons.arrow_back,
+            color: textColorWhite,
+            size: ScreenUtil().setSp(20),
+            weight: 700,
+          ),
+        ),
+        title: CustomText(
+          text: widget.userName,
+          fontSize: ScreenUtil().setSp(20),
+          color: textColorWhite,
+          fontFamily: 'Klavika',
+          fontWeight: FontWeight(700),
+          )
       ),
       body: SingleChildScrollView(
         child: Column(
