@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:penabella_mobprog/constants.dart';
 import 'package:penabella_mobprog/widgets/about_card.dart';
 import 'package:penabella_mobprog/widgets/custom_button.dart';
-import 'package:penabella_mobprog/widgets/custom_info.dart';
 import 'package:penabella_mobprog/widgets/custom_text.dart';
 import 'package:penabella_mobprog/widgets/post_card.dart';
 

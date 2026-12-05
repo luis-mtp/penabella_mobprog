@@ -1,30 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:penabella_mobprog/constants.dart';
+import 'package:penabella_mobprog/screens/detail_screen.dart';
 import 'package:penabella_mobprog/widgets/custom_text.dart';
 
-class CustomInfo extends StatefulWidget {
+class CustomInfo extends StatelessWidget {
+  static const String currentUserImage = "assets/images/marvel_pfp.jpg";
+
   final String userName;
-  final String post;
+  final String postContent;
   final String description;
 
   final bool? hasImage;
   final String? userImage;
+  final String? postImage;
+  final int? numOfLikes;
+  final String date;
+
+  final Icon icon;
+  final bool atProfiles;
 
   const CustomInfo({
     super.key,
     required this.userName,
-    required this.post,
+    required this.postContent,
     required this.description,
     this.hasImage,
     this.userImage,
+    this.icon = const Icon(Icons.person),
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfiles = false,
+    this.postImage = '',
   });
 
-  @override
-  State<CustomInfo> createState() => _CustomInfoState();
-}
-
-class _CustomInfoState extends State<CustomInfo> {
   bool _isNetworkUrl(String path) {
     final uri = Uri.tryParse(path);
     return uri != null && (uri.scheme == 'http' || uri.scheme == 'https');
@@ -35,7 +44,7 @@ class _CustomInfoState extends State<CustomInfo> {
     final double diameter = radius * 2;
     const Widget fallbackIcon = Icon(Icons.person, color: Colors.white);
 
-    if (widget.userImage == null || widget.userImage!.trim().isEmpty) {
+    if (userImage == null || userImage!.trim().isEmpty) {
       return CircleAvatar(
         radius: radius,
         backgroundColor: Colors.grey[300],
@@ -43,7 +52,7 @@ class _CustomInfoState extends State<CustomInfo> {
       );
     }
 
-    final String path = widget.userImage!.trim();
+    final String path = userImage!.trim();
 
     return CircleAvatar(
       radius: radius,
@@ -81,37 +90,59 @@ class _CustomInfoState extends State<CustomInfo> {
       ),
       child: Padding(
         padding: EdgeInsets.all(screenUtilSp),
-        child: Row(
-          children: [
-            _buildAvatar(),
-            SizedBox(width: screenUtilWidth),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: widget.userName,
-                    fontSize: screenUtilFontUserNameSize,
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
+        child: InkWell(
+          onTap: () {
+            if (atProfiles) {
+              debugPrint('Navigating to Profile of $userName');
+            } else {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DetailScreen(
+                    userName: userName,
+                    userImage: userImage ?? '',
+                    postContent: postContent,
+                    date: date,
+                    numOfLikes: numOfLikes ?? 0,
+                    hasImage: hasImage ?? false,
+                    postImage: postImage ?? '',
                   ),
-                  CustomText(
-                    text: 'Post: ${widget.post}',
-                    fontSize: ScreenUtil().setSp(13),
-                    color: Colors.black,
-                  ),
-                  CustomText(
-                    text: widget.description,
-                    fontSize: ScreenUtil().setSp(12),
-                    color: sideColor,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ],
+                ),
+              );
+            }
+          },
+          child: Row(
+            children: [
+              _buildAvatar(),
+              SizedBox(width: screenUtilWidth),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(
+                      text: userName,
+                      fontSize: screenUtilFontUserNameSize,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    CustomText(
+                      text: 'Post: $postContent',
+                      fontSize: ScreenUtil().setSp(13),
+                      color: Colors.black,
+                    ),
+                    CustomText(
+                      text: description,
+                      fontSize: ScreenUtil().setSp(12),
+                      color: sideColor,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(width: screenUtilWidth),
-            const Icon(Icons.more_horiz),
-          ],
+              SizedBox(width: screenUtilWidth),
+              const Icon(Icons.more_horiz),
+            ],
+          ),
         ),
       ),
     );
