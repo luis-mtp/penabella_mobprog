@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:penabella_mobprog/constants.dart';
+import 'package:penabella_mobprog/screens/detail_screen.dart';
 import 'package:penabella_mobprog/widgets/custom_text.dart';
 
 class PostCard extends StatefulWidget {
@@ -154,6 +155,23 @@ class _PostCardState extends State<PostCard> {
     });
   }
 
+  void _openPostDetail() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          userImage: widget.userImage ?? '',
+          postContent: widget.postContent,
+          date: widget.date,
+          numOfLikes: likeCount,
+          hasImage: widget.hasImage ?? false,
+          postImage: widget.postImage ?? '',
+        ),
+      ),
+    );
+  }
+
   Widget _buildPostMedia() {
     if (widget.hasImage != true) {
       return const SizedBox.shrink();
@@ -194,133 +212,136 @@ class _PostCardState extends State<PostCard> {
 
     return Card(
       margin: EdgeInsets.all(screenUtilSp),
-      child: Padding(
-        padding: EdgeInsets.all(screenUtilSp),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                _buildAvatar(
-                  widget.userImage,
-                  radius: ScreenUtil().setSp(18),
-                ),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: widget.userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: widget.date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            CustomText(
-              text: widget.postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            _buildPostMedia(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                TextButton.icon(
-                  onPressed: _toggleLike,
-                  icon: Icon(
-                    isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
-                    color: isLiked ? shopeePrimary : Colors.grey,
+      child: InkWell(
+        onTap: _openPostDetail,
+        child: Padding(
+          padding: EdgeInsets.all(screenUtilSp),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  _buildAvatar(
+                    widget.userImage,
+                    radius: ScreenUtil().setSp(18),
                   ),
-                  label: CustomText(
-                    text: likeCount.toString(),
-                    fontSize: ScreenUtil().setSp(12),
-                    color: isLiked ? shopeePrimary : sideColor,
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: _focusCommentField,
-                  icon: Icon(
-                    Icons.comment_outlined,
-                    color: Colors.grey,
-                    size: ScreenUtil().setSp(15),
-                  ),
-                  label: CustomText(
-                    text: 'Comment',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: Colors.grey,
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.redo, color: Colors.grey),
-                  label: CustomText(
-                    text: 'Share',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: Colors.grey,
-                  ),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                _buildAvatar(
-                  PostCard.currentUserImage,
-                  radius: ScreenUtil().setSp(14),
-                ),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.only(left: ScreenUtil().setWidth(10)),
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(25),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(ScreenUtil().setSp(10)),
+                  SizedBox(width: screenUtilWidth),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: widget.userName,
+                        fontSize: screenUtilFontUserNameSize,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
                       ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: widget.date,
+                            fontSize: ScreenUtil().setSp(12),
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(3)),
+                          Icon(
+                            Icons.public,
+                            color: Colors.grey,
+                            size: screenUtilIconSize,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  const Icon(Icons.more_horiz),
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              CustomText(
+                text: widget.postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: Colors.black,
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              _buildPostMedia(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextButton.icon(
+                    onPressed: _toggleLike,
+                    icon: Icon(
+                      isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                      color: isLiked ? shopeePrimary : Colors.grey,
                     ),
-                    child: CustomText(
-                      text: 'Write a comment ... ',
-                      fontSize: ScreenUtil().setSp(11),
+                    label: CustomText(
+                      text: likeCount.toString(),
+                      fontSize: ScreenUtil().setSp(12),
+                      color: isLiked ? shopeePrimary : sideColor,
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: _focusCommentField,
+                    icon: Icon(
+                      Icons.comment_outlined,
+                      color: Colors.grey,
+                      size: ScreenUtil().setSp(15),
+                    ),
+                    label: CustomText(
+                      text: 'Comment',
+                      fontSize: ScreenUtil().setSp(12),
                       color: Colors.grey,
                     ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomText(
-              text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ],
+                  TextButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.redo, color: Colors.grey),
+                    label: CustomText(
+                      text: 'Share',
+                      fontSize: ScreenUtil().setSp(12),
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  _buildAvatar(
+                    PostCard.currentUserImage,
+                    radius: ScreenUtil().setSp(14),
+                  ),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.only(left: ScreenUtil().setWidth(10)),
+                      alignment: Alignment.centerLeft,
+                      height: ScreenUtil().setHeight(25),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[200],
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(ScreenUtil().setSp(10)),
+                        ),
+                      ),
+                      child: CustomText(
+                        text: 'Write a comment ... ',
+                        fontSize: ScreenUtil().setSp(11),
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(10)),
+              CustomText(
+                text: 'View all comments',
+                fontSize: ScreenUtil().setSp(12),
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
+            ],
+          ),
         ),
       ),
     );
